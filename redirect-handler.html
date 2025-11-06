@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Dr.BRIDC Redirect Handler</title>
+  <script>
+    // ① 현재 URL에서 code 파라미터 추출
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+
+    // ② Apps Script 실행 URL (여기에 본인 스크립트 URL 입력)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwXDov4zVabXHS-xl4RIFbU00gLqzPpcrhhpqg7WuHwEQGAK-2tXEZ_gDnrQeNozbS5/exec';
+
+    // ③ code가 있으면 Apps Script로 바로 redirect
+    if (code) {
+      window.location.href = `${SCRIPT_URL}?code=${encodeURIComponent(code)}`;
+    } else {
+      document.write('❌ code가 전달되지 않았습니다.');
+    }
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
